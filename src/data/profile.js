@@ -26,7 +26,7 @@ export const profile = {
     linkedin: 'https://www.linkedin.com/in/aniket-verma-2034a3294/',
     twitter: 'https://x.com/HniketVerm1408',
     instagram: 'https://www.instagram.com/tanoshi_harsh', // Update with your Instagram handle
-    email: 'mailto:aniketverma@gmail.com', // Update with your Gmail
+    email: 'mailto:aniketverma1408@gmail.com', // Update with your Gmail
   },
 
   skills: [
