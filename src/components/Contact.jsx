@@ -46,7 +46,7 @@ const socialLinks = [
   },
   {
     name: 'Gmail',
-    handle: 'aniketverma@gmail.com',
+    handle: 'aniketverma1408@gmail.com',
     href: profile.socials.email,
     icon: FaEnvelope,
     color: '#EA4335',
