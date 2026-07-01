@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import './MagicBento.css'
 
-export function MagicBentoCard({ children, title, subtitle, colSpan = 1, rowSpan = 1, delay = 0, color = 'rgba(108,99,255,0.2)' }) {
+export function MagicBentoCard({ children, title, subtitle, colSpan = 1, rowSpan = 1, delay = 0, color = 'rgba(255, 255, 255,0.2)' }) {
   const ref = useRef()
   const [hover, setHover] = useState(false)
   const [tilt, setTilt] = useState({ x: 0, y: 0 })

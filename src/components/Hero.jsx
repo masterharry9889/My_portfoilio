@@ -61,7 +61,7 @@ function Stars() {
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" count={count} array={positions} itemSize={3} />
       </bufferGeometry>
-      <pointsMaterial size={0.06} color="#a78bfa" transparent opacity={0.6} sizeAttenuation />
+      <pointsMaterial size={0.06} color="#999999" transparent opacity={0.6} sizeAttenuation />
     </points>
   )
 }
@@ -83,7 +83,7 @@ function HeroMesh() {
     <Float speed={1.5} rotationIntensity={0.2} floatIntensity={0.8}>
       <TorusKnot ref={meshRef} args={[1, 0.32, 256, 32]} position={[3.2, 0, 0]}>
         <MeshDistortMaterial
-          color="#6c63ff"
+          color="#aaaaaa"
           distort={0.25}
           speed={2}
           roughness={0}
@@ -108,9 +108,9 @@ function Orbs() {
   return (
     <group ref={group}>
       {[
-        { pos: [-4, 2, -3], color: '#38bdf8', size: 0.5 },
-        { pos: [4, -2, -4], color: '#f472b6', size: 0.35 },
-        { pos: [-3, -3, -2], color: '#34d399', size: 0.3 },
+        { pos: [-4, 2, -3], color: '#888888', size: 0.5 },
+        { pos: [4, -2, -4], color: '#dddddd', size: 0.35 },
+        { pos: [-3, -3, -2], color: '#777777', size: 0.3 },
       ].map((orb, i) => (
         <mesh key={i} position={orb.pos}>
           <sphereGeometry args={[orb.size, 32, 32]} />

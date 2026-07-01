@@ -37,7 +37,7 @@
 }
 
 .navbar__logo-bracket {
-  background: linear-gradient(135deg, #6c63ff, #38bdf8);
+  background: linear-gradient(135deg, #aaaaaa, #888888);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -75,7 +75,7 @@
   transform: translateX(-50%);
   width: 4px;
   height: 4px;
-  background: #6c63ff;
+  background: #aaaaaa;
   border-radius: 50%;
 }
 
@@ -138,7 +138,7 @@
   transition: color 0.2s;
 }
 
-.navbar__mobile-link:hover { color: #6c63ff; }
+.navbar__mobile-link:hover { color: #aaaaaa; }
 
 @media (max-width: 768px) {
   .navbar__links, .navbar__cta { display: none; }

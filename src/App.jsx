@@ -3,7 +3,6 @@ import Loader from './components/Loader'
 import ChoiceScreen from './components/ChoiceScreen'
 import ProjectsPage from './components/ProjectsPage'
 import ProfilePage from './components/ProfilePage'
-import RibbonCursor from './components/reactbits/RibbonCursor'
 import './App.css'
 
 const PHASE_LOADING  = 'loading'
@@ -57,8 +56,6 @@ export default function App() {
 
   return (
     <>
-      <RibbonCursor />
-
       {/* ── Warp flash overlay ── */}
       <div className={`warp-flash ${flash ? 'warp-flash--active' : ''}`} />
 

@@ -32,12 +32,12 @@ export const profile = {
   skills: [
     { name: 'Python', level: 90, color: '#3b82f6' },
     { name: 'Machine Learning', level: 85, color: '#8b5cf6' },
-    { name: 'NLP', level: 82, color: '#6c63ff' },
-    { name: 'Computer Vision', level: 78, color: '#38bdf8' },
-    { name: 'Deep Learning', level: 75, color: '#a78bfa' },
+    { name: 'NLP', level: 82, color: '#aaaaaa' },
+    { name: 'Computer Vision', level: 78, color: '#888888' },
+    { name: 'Deep Learning', level: 75, color: '#999999' },
     { name: 'Java', level: 70, color: '#f59e0b' },
-    { name: 'HTML/CSS', level: 80, color: '#f472b6' },
-    { name: 'Three.js', level: 65, color: '#34d399' },
+    { name: 'HTML/CSS', level: 80, color: '#dddddd' },
+    { name: 'Three.js', level: 65, color: '#777777' },
   ],
 
   interests: [

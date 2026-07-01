@@ -5,12 +5,11 @@ import { Float, Sphere, MeshDistortMaterial } from '@react-three/drei'
 import { FaArrowLeft, FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa'
 import { FaXTwitter } from 'react-icons/fa6'
 import { profile } from '../data/profile'
-import img1 from './image/download.png'
 import img2 from './image/download-Photoroom.png'
-import img3 from './image/download (1).png'
 import img4 from './image/download (1)-Photoroom.png'
 import Contact from './Contact'
 import GLBViewer from './GLBViewer'
+import AnimatedImageStack from './AnimatedImageStack'
 import './ProfilePage.css'
 import './About.css'
 
@@ -26,7 +25,7 @@ function PhotoOrb() {
   return (
     <Float speed={2} floatIntensity={0.6}>
       <Sphere ref={mesh} args={[1.6, 64, 64]}>
-        <MeshDistortMaterial color="#6c63ff" distort={0.3} speed={1.8} roughness={0.05} metalness={0.9} emissive="#1a0aff" emissiveIntensity={0.25} />
+        <MeshDistortMaterial color="#aaaaaa" distort={0.3} speed={1.8} roughness={0.05} metalness={0.9} emissive="#1a0aff" emissiveIntensity={0.25} />
       </Sphere>
     </Float>
   )
@@ -134,22 +133,14 @@ export default function ProfilePage({ onBack }) {
               <div className="about__photo-bg">
                 <Canvas camera={{ position: [0, 0, 4], fov: 50 }} gl={{ alpha: true }}>
                   <ambientLight intensity={0.3} />
-                  <pointLight position={[3, 3, 3]} intensity={2} color="#6c63ff" />
-                  <pointLight position={[-3, -3, 3]} intensity={1.5} color="#38bdf8" />
+                  <pointLight position={[3, 3, 3]} intensity={2} color="#aaaaaa" />
+                  <pointLight position={[-3, -3, 3]} intensity={1.5} color="#888888" />
                   <PhotoOrb />
                 </Canvas>
               </div>
-              <div className="about__photo-frame">
-                {[img4, img3, img2, img1].map((src, i) => (
-                  <motion.img key={i} src={src} alt={`Anime persona ${i}`} className="about__photo"
-                    initial={{ opacity: 0, scale: 0.8, rotate: (i - 1.5) * 5 }}
-                    animate={infoInView ? { opacity: 1, scale: 1, rotate: (i - 1.5) * 5 } : {}}
-                    transition={{ delay: 0.2 + i * 0.1, duration: 0.8, type: 'spring' }}
-                    whileHover={{ scale: 1.05, rotate: 0, zIndex: 10 }}
-                    style={{ position: i === 3 ? 'relative' : 'absolute', top: 0, left: 0, transformOrigin: 'bottom center', boxShadow: '0 10px 30px rgba(0,0,0,0.5)', border: '1px solid rgba(255,255,255,0.1)' }}
-                  />
-                ))}
-                <div className="about__photo-glow" />
+              <div className="about__photo-frame" style={{ overflow: 'visible', border: 'none', background: 'transparent', boxShadow: 'none' }}>
+                <AnimatedImageStack images={[img4, img2, img4, img2]} infoInView={infoInView} />
+                <div className="about__photo-glow" style={{ borderRadius: '24px', pointerEvents: 'none' }} />
               </div>
               <div className="about__badge about__badge--tl"><span className="about__badge-icon">🤖</span> AI Engineer</div>
               <div className="about__badge about__badge--br"><span className="about__badge-icon">🐍</span> Python Dev</div>

@@ -81,7 +81,7 @@ export const langColors = {
   Go: '#00ADD8',
   Rust: '#DEA584',
   Swift: '#FA7343',
-  default: '#6c63ff',
+  default: '#aaaaaa',
 }
 
 export const getLangColor = (lang) => langColors[lang] || langColors.default

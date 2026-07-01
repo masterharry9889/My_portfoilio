@@ -41,7 +41,7 @@
 }
 
 .contact-card:hover .contact-card__icon-wrap {
-  background: var(--card-glow, rgba(108,99,255,0.1));
+  background: var(--card-glow, rgba(255, 255, 255,0.1));
   border-color: var(--card-color, var(--accent));
 }
 
@@ -55,7 +55,7 @@
 .contact-card__icon-glow {
   position: absolute;
   inset: 0;
-  background: var(--card-glow, rgba(108,99,255,0.1));
+  background: var(--card-glow, rgba(255, 255, 255,0.1));
   border-radius: 14px;
   opacity: 0;
   transition: opacity 0.3s;

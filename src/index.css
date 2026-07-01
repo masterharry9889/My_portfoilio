@@ -2,27 +2,27 @@
 /* Dark Theme Design System */
 
 :root {
-  --bg-primary: #03020f;
-  --bg-secondary: #080720;
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #121212;
   --bg-card: rgba(255, 255, 255, 0.03);
-  --bg-card-hover: rgba(255, 255, 255, 0.07);
-  --border: rgba(255, 255, 255, 0.08);
-  --border-glow: rgba(108, 99, 255, 0.4);
+  --bg-card-hover: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.1);
+  --border-glow: rgba(255, 255, 255, 0.2);
 
-  --accent: #6c63ff;
-  --accent-2: #a78bfa;
-  --accent-3: #38bdf8;
-  --accent-hot: #f472b6;
-  --accent-green: #34d399;
+  --accent: #f5f5f5;
+  --accent-2: #888888;
+  --accent-3: #555555;
+  --accent-hot: #cccccc;
+  --accent-green: #aaaaaa;
 
-  --text-primary: #f0eeff;
-  --text-secondary: #9b9dbf;
-  --text-muted: #5b5e7e;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --text-muted: #666666;
 
-  --gradient-hero: linear-gradient(135deg, #6c63ff 0%, #38bdf8 50%, #f472b6 100%);
-  --gradient-card: linear-gradient(135deg, rgba(108, 99, 255, 0.1), rgba(56, 189, 248, 0.05));
-  --gradient-bg: radial-gradient(ellipse at top left, rgba(108, 99, 255, 0.15) 0%, transparent 60%),
-                 radial-gradient(ellipse at bottom right, rgba(56, 189, 248, 0.1) 0%, transparent 60%);
+  --gradient-hero: linear-gradient(135deg, #ffffff 0%, #a0a0a0 50%, #555555 100%);
+  --gradient-card: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  --gradient-bg: radial-gradient(ellipse at top left, rgba(255, 255, 255, 0.06) 0%, transparent 60%),
+                 radial-gradient(ellipse at bottom right, rgba(255, 255, 255, 0.03) 0%, transparent 60%);
 
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-display: 'Space Grotesk', 'Inter', sans-serif;
@@ -32,7 +32,7 @@
   --radius-lg: 20px;
   --radius-xl: 32px;
 
-  --shadow-glow: 0 0 40px rgba(108, 99, 255, 0.25);
+  --shadow-glow: 0 0 40px rgba(255, 255, 255, 0.1);
   --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
   --shadow-float: 0 20px 60px rgba(0, 0, 0, 0.5);
 
@@ -58,7 +58,7 @@ body {
 ::-webkit-scrollbar-thumb:hover { background: var(--accent-2); }
 
 /* Selection */
-::selection { background: rgba(108, 99, 255, 0.35); color: #fff; }
+::selection { background: rgba(255, 255, 255, 0.25); color: #fff; }
 
 /* Utilities */
 .glass {
@@ -94,12 +94,12 @@ section {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--text-primary);
   margin-bottom: 16px;
-  background: rgba(108, 99, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
   padding: 6px 14px;
   border-radius: 100px;
-  border: 1px solid rgba(108, 99, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .section-title {
@@ -133,14 +133,15 @@ section {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  background: linear-gradient(135deg, #444444, #1a1a1a);
   color: #fff;
-  box-shadow: 0 4px 24px rgba(108, 99, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(108, 99, 255, 0.5);
+  box-shadow: 0 8px 32px rgba(255, 255, 255, 0.1);
 }
 
 .btn-outline {
@@ -150,9 +151,9 @@ section {
 }
 
 .btn-outline:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: rgba(108, 99, 255, 0.08);
+  border-color: var(--text-primary);
+  color: var(--bg-primary);
+  background: var(--text-primary);
   transform: translateY(-2px);
 }
 

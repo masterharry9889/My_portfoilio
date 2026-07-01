@@ -33,7 +33,7 @@
   font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: #a78bfa;
+  color: #999999;
   margin-bottom: 16px;
 }
 
@@ -53,7 +53,7 @@
   gap: 2px;
   font-size: clamp(1.1rem, 2.5vw, 1.35rem);
   font-weight: 500;
-  color: #38bdf8;
+  color: #888888;
   min-height: 2rem;
   margin-bottom: 24px;
   font-family: 'Space Grotesk', sans-serif;
@@ -61,7 +61,7 @@
 
 .hero__cursor {
   animation: blink 1s step-end infinite;
-  color: #6c63ff;
+  color: #aaaaaa;
   font-weight: 300;
 }
 
@@ -105,7 +105,7 @@
   font-family: 'Space Grotesk', sans-serif;
   font-size: 1.6rem;
   font-weight: 700;
-  background: linear-gradient(135deg, #6c63ff, #38bdf8);
+  background: linear-gradient(135deg, #aaaaaa, #888888);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -136,7 +136,7 @@
 .hero__scroll-line {
   width: 1px;
   height: 48px;
-  background: linear-gradient(to bottom, rgba(108,99,255,0.8), transparent);
+  background: linear-gradient(to bottom, rgba(255, 255, 255,0.8), transparent);
   animation: scroll-pulse 2s ease-in-out infinite;
 }
 
