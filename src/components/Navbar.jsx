@@ -1,102 +1,49 @@
 import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, useScroll, useMotionValueEvent } from 'framer-motion'
+import { FaMoon, FaSun, FaArrowLeft } from 'react-icons/fa'
 import './Navbar.css'
 
-const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Contact', href: '#contact' },
-]
+export default function Navbar({ theme, toggleTheme, onBack }) {
+  const { scrollY } = useScroll()
+  const [hidden, setHidden] = useState(false)
 
-export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
-  const [mobileOpen, setMobileOpen] = useState(false)
-  const [active, setActive] = useState('home')
-
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 40)
-      // Determine active section
-      const sections = ['home', 'about', 'projects', 'contact']
-      for (const id of [...sections].reverse()) {
-        const el = document.getElementById(id)
-        if (el && window.scrollY >= el.offsetTop - 120) {
-          setActive(id)
-          break
-        }
-      }
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const previous = scrollY.getPrevious()
+    if (latest > previous && latest > 150) {
+      setHidden(true)
+    } else {
+      setHidden(false)
     }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  const handleNav = (href) => {
-    setMobileOpen(false)
-    const id = href.replace('#', '')
-    const el = document.getElementById(id)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
-  }
+  })
 
   return (
-    <>
-      <nav className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
-        <div className="navbar__inner">
-          <a className="navbar__logo" href="#home" onClick={() => handleNav('#home')}>
-            <span className="navbar__logo-bracket">&lt;</span>
-            AV
-            <span className="navbar__logo-bracket">/&gt;</span>
-          </a>
+    <motion.nav 
+      className="glass-dock persistent-nav"
+      variants={{
+        visible: { y: 0, opacity: 1 },
+        hidden: { y: "-150%", opacity: 0 }
+      }}
+      animate={hidden ? "hidden" : "visible"}
+      transition={{ duration: 0.35, ease: "easeInOut" }}
+    >
+      <button className="nav-back" onClick={onBack} aria-label="Back">
+        <FaArrowLeft size={16} />
+      </button>
 
-          <ul className="navbar__links">
-            {navLinks.map(link => (
-              <li key={link.href}>
-                <a
-                  className={`navbar__link ${active === link.href.replace('#', '') ? 'navbar__link--active' : ''}`}
-                  href={link.href}
-                  onClick={(e) => { e.preventDefault(); handleNav(link.href) }}
-                >
-                  {link.label}
-                  {active === link.href.replace('#', '') && (
-                    <motion.span className="navbar__link-dot" layoutId="nav-dot" />
-                  )}
-                </a>
-              </li>
-            ))}
-          </ul>
+      <div className="nav-logo">
+        <span className="bracket">&lt;</span>AV<span className="bracket">/&gt;</span>
+      </div>
+      
+      <div className="nav-links">
+        <a href="#home">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
 
-          <a href="#contact" className="btn btn-primary navbar__cta" onClick={(e) => { e.preventDefault(); handleNav('#contact') }}>
-            Hire Me
-          </a>
-
-          <button className={`navbar__burger ${mobileOpen ? 'open' : ''}`} onClick={() => setMobileOpen(v => !v)} aria-label="Menu">
-            <span /><span /><span />
-          </button>
-        </div>
-      </nav>
-
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            className="navbar__mobile"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.25 }}
-          >
-            {navLinks.map(link => (
-              <a
-                key={link.href}
-                className="navbar__mobile-link"
-                href={link.href}
-                onClick={(e) => { e.preventDefault(); handleNav(link.href) }}
-              >
-                {link.label}
-              </a>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+      <button className="theme-toggle" onClick={toggleTheme} aria-label="Toggle Theme">
+        {theme === 'dark' ? <FaSun size={18} /> : <FaMoon size={18} />}
+      </button>
+    </motion.nav>
   )
 }

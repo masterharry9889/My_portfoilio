@@ -1,9 +1,13 @@
 import { useState, useCallback, useEffect } from 'react'
 import Loader from './components/Loader'
 import ChoiceScreen from './components/ChoiceScreen'
-import ProjectsPage from './components/ProjectsPage'
-import ProfilePage from './components/ProfilePage'
-import RibbonCursor from './components/reactbits/RibbonCursor'
+import Navbar from './components/Navbar'
+import Hero from './components/Hero'
+import Projects from './components/Projects'
+import About from './components/About'
+import Contact from './components/Contact'
+import AmbientBackground from './components/AmbientBackground'
+import { useTheme } from './hooks/useTheme'
 import './App.css'
 
 const PHASE_LOADING  = 'loading'
@@ -13,8 +17,10 @@ const PHASE_PROFILE  = 'profile'
 
 export default function App() {
   const [phase, setPhase]       = useState(PHASE_LOADING)
-  const [flash, setFlash]       = useState(false)   // white-flash warp overlay
+  const [flash, setFlash]       = useState(false)
   const [pageVisible, setPageVisible] = useState(false)
+  
+  const { theme, toggleTheme }  = useTheme()
 
   // Lock body scroll on loader / choice
   useEffect(() => {
@@ -30,22 +36,25 @@ export default function App() {
 
   // Choice → page  (immersive dark fade)
   const handleSelect = useCallback((dest) => {
-    // 1. Trigger dark fade
     setFlash(true)
     setTimeout(() => {
-      // 2. Switch page while screen is dark
       setPhase(dest === 'projects' ? PHASE_PROJECTS : PHASE_PROFILE)
       setPageVisible(false)
-      // 3. Fade dark transition out
       setTimeout(() => {
         setFlash(false)
         setPageVisible(true)
-        window.scrollTo({ top: 0, behavior: 'instant' })
+        // Scroll to appropriate section based on choice
+        const targetId = dest === 'projects' ? 'projects' : 'home'
+        const el = document.getElementById(targetId)
+        if (el) {
+          el.scrollIntoView({ behavior: 'instant' })
+        } else {
+          window.scrollTo({ top: 0, behavior: 'instant' })
+        }
       }, 150)
     }, 450)
   }, [])
 
-  // Page → choice  (back button)
   const handleBack = useCallback(() => {
     setFlash(true)
     setTimeout(() => {
@@ -55,10 +64,10 @@ export default function App() {
     }, 450)
   }, [])
 
+  const isMainVisible = phase === PHASE_PROJECTS || phase === PHASE_PROFILE
+
   return (
     <>
-      <RibbonCursor />
-
       {/* ── Warp flash overlay ── */}
       <div className={`warp-flash ${flash ? 'warp-flash--active' : ''}`} />
 
@@ -72,17 +81,22 @@ export default function App() {
         <ChoiceScreen onSelect={handleSelect} />
       )}
 
-      {/* ── Projects page ── */}
-      {phase === PHASE_PROJECTS && (
+      {/* ── Main Scroll App ── */}
+      {isMainVisible && (
         <div className={`page-wrapper ${pageVisible ? 'page-wrapper--visible' : ''}`}>
-          <ProjectsPage onBack={handleBack} />
-        </div>
-      )}
-
-      {/* ── Profile page ── */}
-      {phase === PHASE_PROFILE && (
-        <div className={`page-wrapper ${pageVisible ? 'page-wrapper--visible' : ''}`}>
-          <ProfilePage onBack={handleBack} />
+          <div className="app-container">
+            <AmbientBackground theme={theme} />
+            
+            <div className="scroll-content">
+              <Navbar theme={theme} toggleTheme={toggleTheme} onBack={handleBack} />
+              <main>
+                <Hero />
+                <Projects />
+                <About />
+                <Contact />
+              </main>
+            </div>
+          </div>
         </div>
       )}
     </>

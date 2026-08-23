@@ -62,7 +62,7 @@ function SineWaveParticles() {
       </bufferGeometry>
       <pointsMaterial
         size={0.055}
-        color="#6c63ff"
+        color="#aaaaaa"
         transparent
         opacity={0.65}
         sizeAttenuation
@@ -96,7 +96,7 @@ function AccentDots() {
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" count={count} array={positions} itemSize={3} />
       </bufferGeometry>
-      <pointsMaterial size={0.12} color="#f472b6" transparent opacity={0.8} sizeAttenuation />
+      <pointsMaterial size={0.12} color="#dddddd" transparent opacity={0.8} sizeAttenuation />
     </points>
   )
 }
@@ -131,7 +131,7 @@ function GridTunnel() {
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" count={linePts.length / 3} array={linePts} itemSize={3} />
       </bufferGeometry>
-      <lineBasicMaterial color="#38bdf8" transparent opacity={0.12} />
+      <lineBasicMaterial color="#888888" transparent opacity={0.12} />
     </lineSegments>
   )
 }

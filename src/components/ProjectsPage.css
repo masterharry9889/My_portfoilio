@@ -41,9 +41,9 @@
 }
 
 .pp-nav__back:hover {
-  background: rgba(108,99,255,0.12);
-  border-color: rgba(108,99,255,0.5);
-  color: #6c63ff;
+  background: rgba(255, 255, 255,0.12);
+  border-color: rgba(255, 255, 255,0.5);
+  color: #aaaaaa;
 }
 
 .pp-nav__logo {
@@ -54,7 +54,7 @@
 }
 
 .pp-nav__bracket {
-  color: #6c63ff;
+  color: #aaaaaa;
   font-size: 0.9em;
 }
 
@@ -108,8 +108,8 @@
   position: absolute;
   inset: 0;
   background-image: 
-    linear-gradient(rgba(108, 99, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(108, 99, 255, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   background-size: 30px 30px;
   background-position: center bottom;
   transform: perspective(500px) rotateX(60deg) translateY(100px) scale(3);
@@ -135,24 +135,24 @@
   background: rgba(10, 10, 25, 0.3);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.05);
-  border-left: 3px solid #6c63ff;
+  border-left: 3px solid #aaaaaa;
   border-radius: 16px;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.5), inset 0 0 20px rgba(108, 99, 255, 0.1);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5), inset 0 0 20px rgba(255, 255, 255, 0.1);
   transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
 }
 
 .pp-hero__content:hover {
   transform: translateY(-5px);
-  box-shadow: 0 25px 50px rgba(0,0,0,0.6), inset 0 0 30px rgba(108, 99, 255, 0.2);
-  border-left-color: #38bdf8;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.6), inset 0 0 30px rgba(255, 255, 255, 0.2);
+  border-left-color: #888888;
 }
 
 .pp-hero__tag {
   font-family: 'Courier New', monospace;
   font-size: 0.72rem;
   letter-spacing: 0.25em;
-  color: rgba(56,189,248,0.9);
-  text-shadow: 0 0 10px rgba(56,189,248,0.5);
+  color: rgba(255, 255, 255,0.9);
+  text-shadow: 0 0 10px rgba(255, 255, 255,0.5);
 }
 
 .pp-hero__content h1 {
@@ -180,11 +180,11 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, transparent, #6c63ff, #38bdf8, #6c63ff, transparent);
+  background: linear-gradient(90deg, transparent, #aaaaaa, #888888, #aaaaaa, transparent);
   background-size: 200% 100%;
   animation: scanlight 3s linear infinite;
   opacity: 0.8;
-  box-shadow: 0 -5px 20px rgba(56,189,248,0.5);
+  box-shadow: 0 -5px 20px rgba(255, 255, 255,0.5);
 }
 
 @keyframes scanlight {
