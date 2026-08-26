@@ -1,12 +1,12 @@
-import React from 'react'
+﻿import React from "react"
 import BestsellersBookShowcase from "./BestsellersBookShowcase"
-import './ProfilePage.css'
+import "./ProfilePage.css"
 
-export default function ProfilePage() {
+export default function ProfilePage({ onBack }) {
   return (
-    <div className="profile-page" style={{ height: '100vh', overflow: 'hidden' }}>
-      {/* The 3D Book Showcase is now the entire Profile Page! */}
-      <BestsellersBookShowcase />
+    <div className="profile-page" style={{ height: "100vh", overflow: "hidden" }}>
+      <BestsellersBookShowcase onBack={onBack} />
     </div>
   )
 }
+

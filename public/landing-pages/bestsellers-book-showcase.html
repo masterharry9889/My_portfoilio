@@ -2707,9 +2707,8 @@
     <header class="topbar">
       <a class="brand" href="#" aria-label="Aniket Verma home">Aniket Verma</a>
       <div class="nav-actions">
-        <button class="icon-button" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false">
-          <span class="menu-glyph" aria-hidden="true"></span>
-        </button>
+        <button id="menuButton" style="display: none;"></button>
+        
         <button class="ticket-button" type="button" data-toast="Returning to main page">Back to Collection</button>
       </div>
     </header>
@@ -3152,7 +3151,12 @@
         const toastTarget = event.target.closest("[data-toast]");
         if (toastTarget) {
           event.preventDefault();
-          showToast(toastTarget.dataset.toast);
+          if (toastTarget.classList.contains("ticket-button")) {
+            console.log("Button clicked! Sending GO_BACK to parent.");
+            window.parent.postMessage({ type: "GO_BACK" }, "*");
+          } else {
+            showToast(toastTarget.dataset.toast);
+          }
         }
 
         if (event.target.closest("[data-menu-close]")) {
