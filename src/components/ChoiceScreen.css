@@ -10,7 +10,7 @@
   display: flex;
   flex-direction: column;
   z-index: 9999;
-  overflow: hidden;
+  /* overflow: hidden; */
   animation: cs-enter 1s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -92,7 +92,7 @@
   position: relative;
   flex: 1;
   display: flex;
-  overflow: hidden;
+  /* overflow: hidden; */
   z-index: 5;
   animation: cs-rise 1s 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -108,7 +108,7 @@
   flex: 1;
   display: flex;
   align-items: flex-end;
-  overflow: hidden;
+  /* overflow: hidden; */
   cursor: pointer;
   transition:
     flex 0.8s cubic-bezier(0.16, 1, 0.3, 1),
@@ -345,7 +345,7 @@
   position: relative;
   z-index: 10;
   padding: 12px 0;
-  overflow: hidden;
+  /* overflow: hidden; */
   border-top: 1px solid rgba(255,255,255,0.04);
   animation: cs-slide-up 0.8s 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }

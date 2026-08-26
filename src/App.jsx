@@ -1,7 +1,7 @@
 import { useState, useCallback, useEffect } from 'react'
 import Loader from './components/Loader'
 import ChoiceScreen from './components/ChoiceScreen'
-import ProjectsPage from './components/ProjectsPage'
+import ShelfLandingPage from './components/ShelfLandingPage'
 import ProfilePage from './components/ProfilePage'
 import './App.css'
 
@@ -69,10 +69,10 @@ export default function App() {
         <ChoiceScreen onSelect={handleSelect} />
       )}
 
-      {/* ── Projects page ── */}
+      {/* ── Projects page (Shelf) ── */}
       {phase === PHASE_PROJECTS && (
         <div className={`page-wrapper ${pageVisible ? 'page-wrapper--visible' : ''}`}>
-          <ProjectsPage onBack={handleBack} />
+          <ShelfLandingPage onBack={handleBack} />
         </div>
       )}
 
