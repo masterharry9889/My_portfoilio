@@ -1,43 +1,50 @@
 {
   "..\\node_modules\\@react-three\\drei\\core\\VideoTexture.js -> hls.js": {
-    "id": "..\\node_modules\\@react-three\\drei\\core\\VideoTexture.js -> hls.js",
+    "id": null,
     "files": []
   },
   "..\\node_modules\\@react-three\\drei\\web\\FaceLandmarker.js -> @mediapipe/tasks-vision": {
-    "id": "..\\node_modules\\@react-three\\drei\\web\\FaceLandmarker.js -> @mediapipe/tasks-vision",
+    "id": null,
     "files": []
   },
   "components\\App.tsx -> ./ChoiceScreen": {
-    "id": "components\\App.tsx -> ./ChoiceScreen",
+    "id": 4505,
     "files": [
-      "static/css/_app-pages-browser_src_components_ChoiceScreen_tsx.css",
-      "static/chunks/_app-pages-browser_src_components_ChoiceScreen_tsx.js"
+      "static/css/c231b939b7b72af9.css",
+      "static/chunks/505.f065af7d4cbc9ec2.js"
     ]
   },
   "components\\App.tsx -> ./ProfilePage": {
-    "id": "components\\App.tsx -> ./ProfilePage",
+    "id": 5569,
     "files": [
-      "static/css/_app-pages-browser_src_components_ProfilePage_tsx.css",
-      "static/chunks/_app-pages-browser_src_components_ProfilePage_tsx.js"
+      "static/css/0dd0566a11712f0c.css",
+      "static/chunks/569.cb65e328f1bc95d6.js"
     ]
   },
   "components\\App.tsx -> ./ShelfLandingPage": {
-    "id": "components\\App.tsx -> ./ShelfLandingPage",
+    "id": 389,
     "files": [
-      "static/css/_app-pages-browser_src_components_ShelfLandingPage_tsx.css",
-      "static/chunks/_app-pages-browser_src_components_ShelfLandingPage_tsx.js"
+      "static/css/097fa75a3f41dbd0.css",
+      "static/chunks/b536a0f1.ca1b2ddd31a9317e.js",
+      "static/chunks/4f4df4be.0bd3237380dceb6d.js",
+      "static/chunks/925.0bc5253d2b691a0d.js",
+      "static/chunks/389.c37e01723de0fd91.js"
     ]
   },
   "components\\ChoiceScreen.tsx -> ./GLBViewer": {
-    "id": "components\\ChoiceScreen.tsx -> ./GLBViewer",
+    "id": 3761,
     "files": [
-      "static/chunks/_app-pages-browser_src_components_GLBViewer_tsx.js"
+      "static/chunks/b536a0f1.ca1b2ddd31a9317e.js",
+      "static/chunks/327.140ccf7df3963ef4.js",
+      "static/chunks/761.cbc6584355dfc9c4.js"
     ]
   },
   "components\\Loader.tsx -> ./GLBViewer": {
-    "id": "components\\Loader.tsx -> ./GLBViewer",
+    "id": 3761,
     "files": [
-      "static/chunks/_app-pages-browser_src_components_GLBViewer_tsx.js"
+      "static/chunks/b536a0f1.ca1b2ddd31a9317e.js",
+      "static/chunks/327.140ccf7df3963ef4.js",
+      "static/chunks/761.cbc6584355dfc9c4.js"
     ]
   }
 }
