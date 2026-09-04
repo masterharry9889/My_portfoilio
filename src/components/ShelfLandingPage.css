@@ -89,7 +89,9 @@
       border-bottom: 1px solid;
     }
 
-    .masthead {\n      position: absolute;\n      top: 80px;
+    .masthead {
+      position: absolute;
+      top: 80px;
       right: 42px;
       left: 42px;
       z-index: 7;
@@ -422,7 +424,8 @@
       transform: translateX(-51%) scale(0.96);
     }
 
-    .mode-detail .masthead {\n      opacity: 0;
+    .mode-detail .masthead {
+      opacity: 0;
       transform: translateY(-8px);
     }
 
