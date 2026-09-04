@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useInView } from 'react-intersection-observer'
 
 interface LazyCanvasProps {
@@ -16,19 +16,27 @@ export default function LazyCanvas({
   minHeight = '300px',
   rootMargin = '200px 0px',
 }: LazyCanvasProps) {
+  const [mounted, setMounted] = useState(false)
   const [hasBeenInView, setHasBeenInView] = useState(false)
+
   const { ref, inView } = useInView({
     triggerOnce: true,
     rootMargin,
   })
 
-  if (inView && !hasBeenInView) {
-    setHasBeenInView(true)
-  }
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  useEffect(() => {
+    if (inView && !hasBeenInView) {
+      setHasBeenInView(true)
+    }
+  }, [inView, hasBeenInView])
 
   return (
     <div ref={ref} style={{ width: '100%', height: '100%', minHeight, position: 'relative' }}>
-      {hasBeenInView ? <React.Suspense fallback={fallback}>{children}</React.Suspense> : fallback}
+      {mounted && hasBeenInView ? <React.Suspense fallback={fallback}>{children}</React.Suspense> : fallback}
     </div>
   )
 }

@@ -2,8 +2,11 @@
 
 import React, { useState, useCallback, useEffect, Suspense } from 'react'
 import dynamic from 'next/dynamic'
-import Loader from './Loader'
 import SkeletonLoader from './SkeletonLoader'
+
+const Loader = dynamic(() => import('./Loader'), {
+  ssr: false,
+})
 
 const ChoiceScreen = dynamic(() => import('./ChoiceScreen'), {
   ssr: false,

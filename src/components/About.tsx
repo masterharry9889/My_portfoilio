@@ -1,23 +1,63 @@
 'use client'
 
-import React, { useRef, useState } from 'react'
+import React, { useRef, useState, useEffect } from 'react'
 import Image from 'next/image'
 import { motion, useInView } from 'framer-motion'
-import { Canvas, useFrame } from '@react-three/fiber'
-import { Float, Sphere, MeshDistortMaterial } from '@react-three/drei'
-import * as THREE from 'three'
 import { profile } from '../data/profile'
 import LazyCanvas from './LazyCanvas'
+import { ensureR3FCompatibility } from '../utils/r3fPolyfill'
 import './About.css'
 
-function PhotoOrb() {
-  const mesh = useRef<THREE.Mesh>(null)
-  useFrame((s) => {
+function AboutOrbCanvas() {
+  const [R3F, setR3F] = useState<any>(null)
+
+  useEffect(() => {
+    let active = true
+    ensureR3FCompatibility()
+
+    Promise.all([
+      import('@react-three/fiber'),
+      import('@react-three/drei'),
+    ]).then(([fiber, drei]) => {
+      if (active) {
+        setR3F({
+          Canvas: fiber.Canvas,
+          useFrame: fiber.useFrame,
+          Float: drei.Float,
+          Sphere: drei.Sphere,
+          MeshDistortMaterial: drei.MeshDistortMaterial,
+        })
+      }
+    }).catch(err => console.error('R3F load error in About:', err))
+
+    return () => { active = false }
+  }, [])
+
+  if (!R3F) return null
+
+  const { Canvas } = R3F
+
+  return (
+    <Canvas camera={{ position: [0, 0, 4], fov: 50 }} gl={{ alpha: true }}>
+      <ambientLight intensity={0.3} />
+      <pointLight position={[3, 3, 3]} intensity={2} color="#aaaaaa" />
+      <pointLight position={[-3, -3, 3]} intensity={1.5} color="#888888" />
+      <PhotoOrb R3F={R3F} />
+    </Canvas>
+  )
+}
+
+function PhotoOrb({ R3F }: { R3F: any }) {
+  const { useFrame, Float, Sphere, MeshDistortMaterial } = R3F
+  const mesh = useRef<any>(null)
+
+  useFrame((s: any) => {
     if (mesh.current) {
       mesh.current.rotation.x = s.clock.elapsedTime * 0.15
       mesh.current.rotation.y = s.clock.elapsedTime * 0.2
     }
   })
+
   return (
     <Float speed={2} floatIntensity={0.6}>
       <Sphere ref={mesh} args={[1.6, 64, 64]}>
@@ -78,12 +118,7 @@ export default function About() {
             {/* 3D canvas behind */}
             <div className="about__photo-bg">
               <LazyCanvas minHeight="100%">
-                <Canvas camera={{ position: [0, 0, 4], fov: 50 }} gl={{ alpha: true }}>
-                  <ambientLight intensity={0.3} />
-                  <pointLight position={[3, 3, 3]} intensity={2} color="#aaaaaa" />
-                  <pointLight position={[-3, -3, 3]} intensity={1.5} color="#888888" />
-                  <PhotoOrb />
-                </Canvas>
+                <AboutOrbCanvas />
               </LazyCanvas>
             </div>
             <div className="about__photo-frame">

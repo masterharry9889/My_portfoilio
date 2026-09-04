@@ -1,10 +1,46 @@
 'use client'
 
-import React, { useRef, useMemo } from 'react'
-import { Canvas, useFrame } from '@react-three/fiber'
+import React, { useRef, useMemo, useState, useEffect } from 'react'
 import * as THREE from 'three'
+import { ensureR3FCompatibility } from '../utils/r3fPolyfill'
 
-function SineWaveParticles() {
+export function SineWaveCanvas() {
+  const [R3F, setR3F] = useState<any>(null)
+
+  useEffect(() => {
+    let active = true
+    ensureR3FCompatibility()
+
+    import('@react-three/fiber').then((fiber) => {
+      if (active) {
+        setR3F({
+          Canvas: fiber.Canvas,
+          useFrame: fiber.useFrame,
+        })
+      }
+    }).catch(err => console.error('Error loading R3F in SineWaveCanvas:', err))
+
+    return () => { active = false }
+  }, [])
+
+  if (!R3F) return null
+
+  const { Canvas } = R3F
+
+  return (
+    <Canvas
+      camera={{ position: [0, 0, 10], fov: 65 }}
+      gl={{ antialias: true, alpha: true }}
+      style={{ position: 'absolute', inset: 0 }}
+    >
+      <SineWaveParticles R3F={R3F} />
+      <AccentDots R3F={R3F} />
+    </Canvas>
+  )
+}
+
+function SineWaveParticles({ R3F }: { R3F: any }) {
+  const { useFrame } = R3F
   const ref = useRef<THREE.Points>(null)
   const timeRef = useRef(0)
 
@@ -24,7 +60,7 @@ function SineWaveParticles() {
     return { positions, cols, rows, count }
   }, [])
 
-  useFrame((state) => {
+  useFrame((state: any) => {
     if (!ref.current) return
     timeRef.current = state.clock.elapsedTime
     const t = timeRef.current
@@ -59,7 +95,8 @@ function SineWaveParticles() {
   )
 }
 
-function AccentDots() {
+function AccentDots({ R3F }: { R3F: any }) {
+  const { useFrame } = R3F
   const ref = useRef<THREE.Points>(null)
   const count = 300
   const positions = useMemo(() => {
@@ -72,7 +109,7 @@ function AccentDots() {
     return arr
   }, [])
 
-  useFrame((s) => {
+  useFrame((s: any) => {
     if (ref.current) {
       ref.current.rotation.z = s.clock.elapsedTime * 0.02
     }
@@ -88,7 +125,42 @@ function AccentDots() {
   )
 }
 
-function GridTunnel() {
+export function TunnelCanvas() {
+  const [R3F, setR3F] = useState<any>(null)
+
+  useEffect(() => {
+    let active = true
+    ensureR3FCompatibility()
+
+    import('@react-three/fiber').then((fiber) => {
+      if (active) {
+        setR3F({
+          Canvas: fiber.Canvas,
+          useFrame: fiber.useFrame,
+        })
+      }
+    }).catch(err => console.error('Error loading R3F in TunnelCanvas:', err))
+
+    return () => { active = false }
+  }, [])
+
+  if (!R3F) return null
+
+  const { Canvas } = R3F
+
+  return (
+    <Canvas
+      camera={{ position: [0, 0, 2], fov: 75 }}
+      gl={{ antialias: false, alpha: true }}
+      style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}
+    >
+      <GridTunnel R3F={R3F} />
+    </Canvas>
+  )
+}
+
+function GridTunnel({ R3F }: { R3F: any }) {
+  const { useFrame } = R3F
   const ref = useRef<THREE.LineSegments>(null)
   const lineCount = 20
   const linePts = useMemo(() => {
@@ -103,7 +175,7 @@ function GridTunnel() {
     return new Float32Array(pts)
   }, [])
 
-  useFrame((s) => {
+  useFrame((s: any) => {
     if (ref.current) {
       ref.current.position.z = (s.clock.elapsedTime * 1.5) % 1.5
       ref.current.rotation.z = s.clock.elapsedTime * 0.04
@@ -117,30 +189,5 @@ function GridTunnel() {
       </bufferGeometry>
       <lineBasicMaterial color="#888888" transparent opacity={0.12} />
     </lineSegments>
-  )
-}
-
-export function SineWaveCanvas() {
-  return (
-    <Canvas
-      camera={{ position: [0, 0, 10], fov: 65 }}
-      gl={{ antialias: true, alpha: true }}
-      style={{ position: 'absolute', inset: 0 }}
-    >
-      <SineWaveParticles />
-      <AccentDots />
-    </Canvas>
-  )
-}
-
-export function TunnelCanvas() {
-  return (
-    <Canvas
-      camera={{ position: [0, 0, 2], fov: 75 }}
-      gl={{ antialias: false, alpha: true }}
-      style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}
-    >
-      <GridTunnel />
-    </Canvas>
   )
 }
